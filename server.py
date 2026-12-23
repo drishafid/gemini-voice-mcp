@@ -10,8 +10,14 @@ from mcp.server.fastmcp import FastMCP
 from starlette.responses import Response
 
 load_dotenv()
-mcp = FastMCP('Gemini Voiceover', host='0.0.0.0', port=int(os.getenv('PORT', '8000')), stateless_http=True, json_response=True)
-
+mcp = FastMCP(
+    "Gemini Voiceover",
+    host="0.0.0.0",
+    port=int(os.getenv("PORT", "8000")),
+    stateless_http=True,
+    json_response=True,
+    streamable_http_path="/mcp"
+)
 @mcp.tool()
 def generate_voiceover(text: str, voice: str = 'Kore', style: str = 'Warm, natural narration') -> dict:
     """Generate a WAV voiceover. Returns base64 WAV audio for short scripts."""

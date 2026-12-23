@@ -5,5 +5,6 @@ async def app(scope, receive, send):
         scope = dict(scope)
         scope["path"] = "/mcp"
         scope["raw_path"] = b"/mcp"
+        scope["root_path"] = ""
 
     await mcp_app(scope, receive, send)
