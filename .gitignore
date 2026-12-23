@@ -9,3 +9,5 @@ venv/
 .vercel/
 *.wav
 *.mp3
+.vercel
+.env*
