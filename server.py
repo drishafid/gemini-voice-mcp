@@ -10,6 +10,7 @@ from google import genai
 from google.genai import types
 from jwt import PyJWKClient
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 from starlette.responses import JSONResponse
 from fastapi import FastAPI
 
@@ -46,7 +47,20 @@ mcp = FastMCP(
     "Gemini Voiceover",
     stateless_http=True,
     json_response=True,
-    streamable_http_path="/mcp"
+    streamable_http_path="/mcp",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[
+            "gemini-voice-mcp.vercel.app",
+            "gemini-voice-mcp.vercel.app:*",
+            "127.0.0.1:*",
+            "localhost:*"
+        ],
+        allowed_origins=[
+            "https://gemini-voice-mcp.vercel.app",
+            "https://chatgpt.com"
+        ]
+    )
 )
 
 # ==========================================
